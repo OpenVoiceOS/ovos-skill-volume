@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.0a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.12.5a1...0.13.0a1)
+
+**Merged pull requests:**
+
+- feat\(locale\): port the locale balance from \#147 onto dev's file names [\#208](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/208) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.12.5a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.12.5a1) (2026-11-27)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.12.4a1...0.12.5a1)
