@@ -6,3 +6,4 @@ volume {amount}
 peux-tu mettre le volume à {amount}
 je veux le volume à {amount}
 règle le volume sur {amount} pour cent
+change le volume à {amount}

@@ -3,3 +3,4 @@ moderat
 normal
 mellem
 medium
+(medium|mellem|normal|moderat)

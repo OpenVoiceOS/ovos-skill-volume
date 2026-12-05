@@ -32,7 +32,12 @@
     "volume laag",
     "dempen",
     "dempen opheffen volume",
-    "hoogste volume"
+    "hoogste volume",
+    "standaardvolume",
+    "audio omschakelen",
+    "zet het volume op maximaal",
+    "demping opheffen",
+    "herstel het volume"
   ],
     "tags": [
         "system",

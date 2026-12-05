@@ -3,3 +3,4 @@ midden
 gemiddeld
 matig
 normaal
+(gemiddeld|midden|normaal|matig)

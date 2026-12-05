@@ -3,3 +3,4 @@ médio
 normal
 média
 moderado
+(médio|média|normal|moderado)
