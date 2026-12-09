@@ -1,0 +1,30 @@
+{
+  "name": "Volumkontroll",
+  "description": "Styr volumet på OVOS med talekommandoer",
+  "examples": [
+    "standard volum",
+    "bytt lyd",
+    "demp volumet",
+    "volum til lavt",
+    "volumet til høy",
+    "sett volumet til maksimum",
+    "slå på mute",
+    "volum lav",
+    "høyt volum",
+    "maksimalt volum",
+    "sett volumet til middels",
+    "gjenopprett volumet",
+    "slå av lyden",
+    "slå på lyden",
+    "tilbakestill volumet",
+    "lavt volum"
+  ],
+  "tags": [
+    "system",
+    "lyd",
+    "volumkontroll",
+    "konfigurasjon",
+    "volum",
+    "permissive-license"
+  ]
+}
