@@ -19,7 +19,7 @@ uv pip install --prerelease=allow ovos-skill-volume ovos-PHAL-plugin-alsa
 
 Restart OpenVoiceOS, then say "how loud is it". The answer is the volume, for example "The volume is at 50".
 
-If the answer is "I could not query the current volume", no volume plugin replied. The [README](../README.md#install) lists the plugin for each platform.
+If the answer is "I could not query the current volume", usually no volume plugin replied. The [README](../README.md#install) lists the plugin for each platform.
 
 ## Pages
 

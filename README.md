@@ -11,16 +11,19 @@ This [OpenVoiceOS](https://github.com/OpenVoiceOS) skill controls the system vol
 
 ## Install
 
-The skill needs a second package, a volume plugin that changes the volume on your platform. Without one, the skill still answers, but the volume does not change.
+The skill needs a second package, a volume plugin that changes the volume on your platform. Without one, "set the volume to 75 percent" still gets its normal answer but changes nothing, and "turn up the volume" gets an error.
 
 | Platform | Volume plugin |
 | :--- | :--- |
 | Linux with ALSA | [ovos-PHAL-plugin-alsa](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-alsa) |
+| Linux with PulseAudio | [ovos-PHAL-plugin-pulseaudio](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-pulseaudio) |
 | Android with Termux | [ovos-PHAL-plugin-termux](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-termux), which is not on PyPI: install it from its repository |
 
 ```bash
 uv pip install --prerelease=allow ovos-skill-volume ovos-PHAL-plugin-alsa
 ```
+
+The ALSA plugin compiles `pyalsaaudio`, so the system needs a C compiler and the ALSA headers (`libasound2-dev` on Debian).
 
 Restart OpenVoiceOS after the install. The skill has no settings.
 

@@ -13,7 +13,7 @@ This page lists what you can say and what happens.
 
 | Intent | Example | Effect |
 | :--- | :--- | :--- |
-| `change_volume.intent` | "set the volume to 75 percent" | Sets the volume to the number, 0 to 100. With no number, the skill asks "To what volume?". |
+| `change_volume.intent` | "set the volume to 75 percent" | Sets the volume to the number, 0 to 100. With no number, the skill asks "To what volume?". An answer with no number gets "I could not query the current volume". |
 | `increase_volume.intent` | "turn up the volume" | Adds 10 points, or the number in the sentence. |
 | `less_volume.intent` | "lower the volume" | Removes 10 points, or the number in the sentence. |
 | `volume_level.intent` | "set the volume to low" | Sets a named level (see the next table). |

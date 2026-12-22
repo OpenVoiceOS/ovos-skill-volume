@@ -77,11 +77,11 @@ for intent, sentence in [
 | `mycroft.volume.unmute` | none | unmute |
 | `mycroft.volume.mute.toggle` | none | toggle |
 
-`percent` is a fraction: 0.75 is 75 %.
+`percent` is a fraction: 0.75 is 75 %. The skill does not limit a number in the sentence, so "set the volume to 150" sends 1.5. A volume plugin must limit the value itself.
 
 ## Reply that the skill expects
 
-The plugin answers `mycroft.volume.get` with `mycroft.volume.get.response` and the data `{"percent": <0.0 to 1.0>}`. When no reply arrives, the skill speaks `error_get_volume.dialog` and stops the command.
+The plugin answers `mycroft.volume.get` with `mycroft.volume.get.response` and the data `{"percent": <0.0 to 1.0>}`. When no reply arrives, the skill speaks `error_get_volume.dialog` and stops the command with a `TimeoutError`. OpenVoiceOS then also speaks its general skill error.
 
 ---
 [← Voice commands](voice-commands.md) · [Home](index.md)
