@@ -3,7 +3,7 @@
 covers: which bus messages the skill sends and expects, for a person who writes or debugs a volume plugin
 source: __init__.py:VolumeSkill
 generated: no
-verify: f=docs/bus-messages.md; diff <(sed -n '/^```text/,/^```/p' $f | grep -v '^```') <(sed -n '/^```python/,/^```/p' $f | grep -v '^```' | python - 2>/dev/null)
+verify: python docs/check_examples.py
 see: voice-commands.md
 -->
 
@@ -77,7 +77,7 @@ for intent, sentence in [
 | `mycroft.volume.unmute` | none | unmute |
 | `mycroft.volume.mute.toggle` | none | toggle |
 
-`percent` is a fraction: 0.75 is 75 %. The skill does not limit a number in the sentence, so "set the volume to 150" sends 1.5. A volume plugin must limit the value itself.
+`percent` is a fraction: 0.75 is 75 %. The skill does not limit a number in the sentence, so "set the volume to 150" sends 1.5 (issue [#214](https://github.com/OpenVoiceOS/ovos-skill-volume/issues/214)). A volume plugin must limit the value itself.
 
 ## Reply that the skill expects
 

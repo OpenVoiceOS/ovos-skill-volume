@@ -3,7 +3,7 @@
 covers: what the volume skill does, how to install it, and what to say to it
 source: __init__.py, locale/en-US/
 generated: no
-verify: s=$(grep -oP '^\| "\K[^"]+' README.md); test -n "$s" && ! while read -r x; do grep -qF "'$x' ->" docs/bus-messages.md || echo "$x"; done <<<"$s" | grep .
+verify: python docs/check_examples.py
 see: docs/index.md
 -->
 
@@ -11,7 +11,7 @@ This [OpenVoiceOS](https://github.com/OpenVoiceOS) skill controls the system vol
 
 ## Install
 
-The skill needs a second package, a volume plugin that changes the volume on your platform. Without one, "set the volume to 75 percent" still gets its normal answer but changes nothing, and "turn up the volume" gets an error.
+The skill needs a second package, a volume plugin that changes the volume on your platform. Without one, "set the volume to 75 percent" still gets its normal answer but changes nothing (issue [#216](https://github.com/OpenVoiceOS/ovos-skill-volume/issues/216)), and "turn up the volume" gets an error.
 
 | Platform | Volume plugin |
 | :--- | :--- |
@@ -20,12 +20,12 @@ The skill needs a second package, a volume plugin that changes the volume on you
 | Android with Termux | [ovos-PHAL-plugin-termux](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-termux), which is not on PyPI: install it from its repository |
 
 ```bash
-uv pip install --prerelease=allow ovos-skill-volume ovos-PHAL-plugin-alsa
+uv pip install ovos-skill-volume ovos-PHAL-plugin-alsa
 ```
 
-The ALSA plugin compiles `pyalsaaudio`, so the system needs a C compiler and the ALSA headers (`libasound2-dev` on Debian).
+Run it in the environment that runs OpenVoiceOS, then restart OpenVoiceOS. The stable release understands fewer sentences and languages than these pages show. For all of them, add `--prerelease=allow`.
 
-Restart OpenVoiceOS after the install. The skill has no settings.
+The ALSA plugin compiles `pyalsaaudio`, so the system needs a C compiler and the ALSA headers (`libasound2-dev` on Debian). The skill has no settings.
 
 ## What to say
 
@@ -47,7 +47,6 @@ Other languages work the same way: "aumenta o som" (pt-PT), "coupe le son" (fr-F
 
 | Page | What you get there |
 | :--- | :--- |
-| [Overview](docs/index.md) | the reading order of the docs |
 | [Voice commands](docs/voice-commands.md) | every intent, the named levels, and examples by language |
 | [Bus messages](docs/bus-messages.md) | what the skill sends to a volume plugin, with a script that shows it |
 
