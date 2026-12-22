@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.0a2](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.0a2) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.0a1...0.13.0a2)
+
+**Merged pull requests:**
+
+- feat: Norwegian Bokmål \(nb-NO\), machine translated [\#210](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/210) ([andlo](https://github.com/andlo))
+
 ## [0.13.0a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.12.5a1...0.13.0a1)
@@ -401,10 +409,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.17a8...0.1.17a9)
 
-**Merged pull requests:**
-
-- Refine French volume control locale [\#106](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/106) ([goldyfruit](https://github.com/goldyfruit))
-
 ## [0.1.17a8](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.17a8) (2025-12-20)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.17a7...0.1.17a8)
@@ -519,15 +523,15 @@
 
 ## [0.1.8](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.8) (2024-11-23)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.8a2...0.1.8)
-
-## [0.1.8a2](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.8a2) (2024-11-23)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.8a1...0.1.8a2)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.8a1...0.1.8)
 
 ## [0.1.8a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.8a1) (2024-11-23)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.7...0.1.8a1)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.8a2...0.1.8a1)
+
+## [0.1.8a2](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.8a2) (2024-11-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.7...0.1.8a2)
 
 ## [0.1.7](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.7) (2024-11-19)
 
