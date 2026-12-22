@@ -1,40 +1,59 @@
-# <img src='https://raw.githack.com/FortAwesome/Font-Awesome/master/svgs/solid/volume-down.svg' card_color='#22a7f0' width='50' height='50' style='vertical-align:bottom'/> Volume Control
+# Volume Control
+<!-- agent-hint
+covers: what the volume skill does, how to install it, and what to say to it
+source: __init__.py, locale/en-US/
+generated: no
+verify: s=$(grep -oP '^\| "\K[^"]+' README.md); test -n "$s" && ! while read -r x; do grep -qF "'$x' ->" docs/bus-messages.md || echo "$x"; done <<<"$s" | grep .
+see: docs/index.md
+-->
 
-## About
-This skill controls the system volume of an OpenVoiceOS device by voice. It needs a companion plugin to change the volume on the target platform.
-
-Use [ovos-PHAL-plugin-alsa](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-alsa) on Linux systems that use ALSA. Use [ovos-PHAL-plugin-termux](https://github.com/HiveMindInsiders/ovos-PHAL-plugin-termux) on Android devices that run Termux.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) skill controls the system volume by voice: louder, quieter, a set level, mute, and "how loud is it?".
 
 ## Install
-Install the skill with pip:
 
-```console
-pip install ovos-skill-volume
+The skill needs a second package, a volume plugin that changes the volume on your platform. Without one, the skill still answers, but the volume does not change.
+
+| Platform | Volume plugin |
+| :--- | :--- |
+| Linux with ALSA | [ovos-PHAL-plugin-alsa](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-alsa) |
+| Android with Termux | [ovos-PHAL-plugin-termux](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-termux), which is not on PyPI: install it from its repository |
+
+```bash
+uv pip install --prerelease=allow ovos-skill-volume ovos-PHAL-plugin-alsa
 ```
 
-## Usage
-Say a command like one of these:
-* "Turn up the volume"
-* "Decrease the audio"
-* "Mute audio"
-* "Set volume to 5"
-* "Set volume to 75 percent"
+Restart OpenVoiceOS after the install. The skill has no settings.
 
-## Related projects
-* [ovos-PHAL-plugin-alsa](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-alsa): the ALSA volume plugin this skill needs on Linux
-* [ovos-PHAL-plugin-termux](https://github.com/HiveMindInsiders/ovos-PHAL-plugin-termux): the Termux volume plugin this skill needs on Android
+## What to say
+
+| You say | Result | It answers |
+| :--- | :--- | :--- |
+| "set the volume to 75 percent" | volume at 75 % | "Volume set to 75 percent" |
+| "turn up the volume" | 10 points louder | "Volume set to 60 percent" |
+| "lower the volume" | 10 points quieter | "Volume set to 40 percent" |
+| "maximum volume" | volume at 100 % | "Volume set to maximum level" |
+| "reset the volume" | volume at 70 % | nothing |
+| "mute" | sound off | nothing |
+| "how loud is it" | no change | "The volume is at 50" |
+
+The answers assume a volume of 50 % before each command. The skill has more than one wording for most answers and picks one at random.
+
+Other languages work the same way: "aumenta o som" (pt-PT), "coupe le son" (fr-FR), "mach lauter" (de-DE). [Voice commands](docs/voice-commands.md) has examples for more languages.
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [Overview](docs/index.md) | the reading order of the docs |
+| [Voice commands](docs/voice-commands.md) | every intent, the named levels, and examples by language |
+| [Bus messages](docs/bus-messages.md) | what the skill sends to a volume plugin, with a script that shows it |
+
+The [technical manual](https://openvoiceos.github.io/beta-technical-manual/phal/) explains volume plugins and the rest of the hardware layer.
 
 ## Credits
-Mycroft AI (@MycroftAI)
 
-## Category
-**Configuration**
-
-## Tags
-#volume
-#volume-control
-#sound
-#system
+Mycroft AI wrote the original skill.
 
 ## License
-This skill is available under the [Apache License 2.0](LICENSE).
+
+[Apache License 2.0](LICENSE)
