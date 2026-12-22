@@ -1,0 +1,11 @@
+(sett|endre|still) volumet [til] {amount}
+volum [på] {amount} prosent
+sett volumet til {amount} prosent
+still volumet på {amount}
+volum {amount}
+kan du sette volumet til {amount}
+jeg vil ha volumet på {amount}
+juster volumet til {amount}
+skru volumet opp til {amount}
+skru ned til {amount}
+skru lyden ned til {amount}
