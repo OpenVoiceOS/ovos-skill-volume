@@ -51,7 +51,10 @@ def booted(request):
     minicroft = get_prototype_minicroft(
         [SKILL_ID], lang=request.param,
         extra_pipelines=["ovos-padatious-pipeline-plugin-low"])
-    yield request.param, minicroft.intents.pipeline_plugins
+    plugins = minicroft.intents.pipeline_plugins
+    # padatious trains in the background and answers from a partial set until then
+    assert plugins["ovos-padatious-pipeline-plugin"].wait_until_trained(timeout=120)
+    yield request.param, plugins
     minicroft.stop()
 
 
