@@ -8,3 +8,4 @@ ik wil het volume op {amount}
 draai het volume naar {amount}
 volume naar {amount}
 zet het volume naar {amount}
+(verhoog|verlaag) het volume (naar|tot) {amount}

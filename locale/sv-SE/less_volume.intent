@@ -13,3 +13,5 @@ lite lägre
 lägre tack
 skruva ner ljudet
 skruva ner volymen lite
+(minska|sänk) volymen med {amount}
+skruva ner volymen med {amount}

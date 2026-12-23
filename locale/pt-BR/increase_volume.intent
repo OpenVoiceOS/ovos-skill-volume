@@ -8,3 +8,4 @@ aumenta o som
 coloca mais alto
 sobe um pouco
 deixa mais alto
+(aumenta|sobe) o volume em {amount}
