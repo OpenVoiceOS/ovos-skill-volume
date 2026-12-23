@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.13.0a3](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.0a3) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.0a2...0.13.0a3)
+
+**Merged pull requests:**
+
+- chore: remove the GitLocalize leftovers [\#220](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/220) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- ci: publish the alpha when a fork pull request is merged [\#212](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/212) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.13.0a2](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.0a2) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.0a1...0.13.0a2)
@@ -393,17 +402,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.18a1...0.1.19a1)
 
-**Merged pull requests:**
-
-- fix: rename bare lang code locale directories [\#108](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/108) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
-
 ## [0.1.18a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.18a1) (2026-03-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.17a9...0.1.18a1)
-
-**Merged pull requests:**
-
-- fix: rename bare lang code locale directories [\#107](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/107) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
 
 ## [0.1.17a9](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.17a9) (2026-03-22)
 
