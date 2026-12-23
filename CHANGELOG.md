@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.13.1a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.1a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.0a3...0.13.1a1)
+
+**Merged pull requests:**
+
+- fix\(it\): remove the \[UNUSED\] marks from the example sentences [\#222](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/222) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(ca\): reset the volume with the Valencian "restablix" [\#221](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/221) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.13.0a3](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.0a3) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.0a2...0.13.0a3)
@@ -386,17 +395,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.20a1...0.1.20a2)
 
-**Merged pull requests:**
-
-- ci: modernize GitHub workflows [\#111](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/111) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.1.20a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.20a1) (2026-04-03)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.19a1...0.1.20a1)
-
-**Merged pull requests:**
-
-- fix\(i18n\): normalize locale folders to canonical BCP-47 [\#110](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/110) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.19a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.19a1) (2026-03-24)
 
