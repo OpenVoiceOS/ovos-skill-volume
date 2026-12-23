@@ -5,4 +5,4 @@ axusta o volume a {amount}
 volume {amount}
 podes poñer o volume a {amount}
 quero o volume a {amount}
-(sobe|aumenta|baixa|reduce) o volume (a|ao) {amount}
+(sobe|baixa) o volume (a|ao) {amount}

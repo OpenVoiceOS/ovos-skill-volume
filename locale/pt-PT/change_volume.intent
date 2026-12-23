@@ -1,4 +1,5 @@
-(altera[r]|põe|mete) o volume (para|em|no) {amount}
+altera[r] o volume para {amount}
+(põe|mete) o volume (para|em|no) {amount}
 volume nos {amount} por cento
 põe o volume nos {amount} por cento
 ajusta o volume para {amount}

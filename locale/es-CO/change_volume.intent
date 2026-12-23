@@ -10,4 +10,5 @@ baja el volumen hasta {amount}
 deja el volumen al {amount}
 bájalo a {amount}
 baja el sonido a {amount}
-(sube|aumenta|baja|reduce) el volumen (a|al) {amount}
+sube el volumen a {amount}
+(sube|baja) el volumen al {amount}

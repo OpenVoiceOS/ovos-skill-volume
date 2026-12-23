@@ -9,5 +9,5 @@ turn [the] volume down
 turn it [way] down
 lower it [please]
 quieter [please]
-turn [the] volume down by {amount}
-(decrease|lower|reduce) [the] volume by {amount}
+turn the volume down by {amount}
+(lower|reduce) the volume by {amount}
