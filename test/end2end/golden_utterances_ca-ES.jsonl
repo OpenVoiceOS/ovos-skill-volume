@@ -32,6 +32,7 @@
 {"skill_id": "ovos-skill-volume.openvoiceos", "utterance": "torna a posar el so", "lang": "ca-ES", "intent_label": "volume_unmute", "expected_messages": ["speak"], "needs_manual": true, "machine_generated": true, "rewritten_from": "deixa de silenciar l'àudio"}
 {"skill_id": "ovos-skill-volume.openvoiceos", "utterance": "torna a deixar el volum com abans", "lang": "ca-ES", "intent_label": "volume_reset", "expected_messages": ["speak"], "needs_manual": true, "machine_generated": true, "rewritten_from": "deixa el volum com estava"}
 {"skill_id": "ovos-skill-volume.openvoiceos", "utterance": "restableix el volum predeterminat, si us plau", "lang": "ca-ES", "intent_label": "volume_reset", "needs_manual": true, "machine_generated": true}
+{"skill_id": "ovos-skill-volume.openvoiceos", "utterance": "restablix el volum predeterminat, si us plau", "lang": "ca-ES", "intent_label": "volume_reset", "needs_manual": true, "machine_generated": true}
 {"skill_id": "ovos-skill-volume.openvoiceos", "utterance": "torna a posar el volum normal", "lang": "ca-ES", "intent_label": "volume_reset", "needs_manual": true, "machine_generated": true}
 {"skill_id": "ovos-skill-volume.openvoiceos", "utterance": "m'agradaria el volum a 70", "lang": "ca-ES", "intent_label": "change_volume", "needs_manual": true, "machine_generated": true}
 {"skill_id": "ovos-skill-volume.openvoiceos", "utterance": "posa el volum al 15 per cent, si us plau", "lang": "ca-ES", "intent_label": "change_volume", "needs_manual": true, "machine_generated": true}
