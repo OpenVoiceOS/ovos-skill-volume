@@ -23,7 +23,7 @@ The skill needs a second package, a volume plugin that changes the volume on you
 uv pip install ovos-skill-volume ovos-PHAL-plugin-alsa
 ```
 
-Run it in the environment that runs OpenVoiceOS, then restart OpenVoiceOS. The stable release understands fewer sentences and languages than these pages show. For all of them, add `--prerelease=allow`.
+Run it in the environment that runs OpenVoiceOS, then restart OpenVoiceOS. The stable release needs `ovos-workshop` below 8, and it understands fewer sentences and languages than these pages show. On a pre-release of OpenVoiceOS, add `--prerelease=allow`. Without it, the command replaces `ovos-workshop` with a version that is too old.
 
 The ALSA plugin compiles `pyalsaaudio`, so the system needs a C compiler and the ALSA headers (`libasound2-dev` on Debian). The skill has no settings.
 
