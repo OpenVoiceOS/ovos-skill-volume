@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.13.3a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.3a1) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.2a1...0.13.3a1)
+
+**Merged pull requests:**
+
+- fix\(it\): "alza il volume" raises the volume by a step [\#226](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/226) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.13.2a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.2a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.1a1...0.13.2a1)
+
+## [0.13.1a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.1a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.0a3...0.13.1a1)
+
+**Merged pull requests:**
+
+- fix\(it\): remove the \[UNUSED\] marks from the example sentences [\#222](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/222) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(ca\): reset the volume with the Valencian "restablix" [\#221](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/221) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.13.0a3](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.0a3) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.0a2...0.13.0a3)
+
+**Merged pull requests:**
+
+- chore: remove the GitLocalize leftovers [\#220](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/220) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- ci: publish the alpha when a fork pull request is merged [\#212](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/212) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.13.0a2](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.0a2) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.0a1...0.13.0a2)
@@ -361,49 +391,25 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.21a1...0.1.21a2)
 
-**Merged pull requests:**
-
-- chore\(ovos-skill-volume\): allow ovos-workshop\<9.0.0 [\#115](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/115) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.1.21a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.21a1) (2026-04-04)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.20a2...0.1.21a1)
-
-**Merged pull requests:**
-
-- fix\(i18n\): normalize locale folders to canonical BCP-47 [\#113](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/113) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.20a2](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.20a2) (2026-04-04)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.20a1...0.1.20a2)
 
-**Merged pull requests:**
-
-- ci: modernize GitHub workflows [\#111](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/111) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.1.20a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.20a1) (2026-04-03)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.19a1...0.1.20a1)
-
-**Merged pull requests:**
-
-- fix\(i18n\): normalize locale folders to canonical BCP-47 [\#110](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/110) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.19a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.19a1) (2026-03-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.18a1...0.1.19a1)
 
-**Merged pull requests:**
-
-- fix: rename bare lang code locale directories [\#108](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/108) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
-
 ## [0.1.18a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.18a1) (2026-03-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.17a9...0.1.18a1)
-
-**Merged pull requests:**
-
-- fix: rename bare lang code locale directories [\#107](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/107) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
 
 ## [0.1.17a9](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.17a9) (2026-03-22)
 
