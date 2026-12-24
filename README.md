@@ -19,6 +19,8 @@ Say a command like one of these:
 * "Mute audio"
 * "Set volume to 5"
 * "Set volume to 75 percent"
+* "Turn the volume up to 70"
+* "Turn the volume up by 10"
 
 ## Related projects
 * [ovos-PHAL-plugin-alsa](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-alsa): the ALSA volume plugin this skill needs on Linux
