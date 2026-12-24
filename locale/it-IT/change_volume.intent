@@ -6,5 +6,3 @@ puoi mettere il volume a {amount}
 voglio il volume a {amount}
 porta il volume a {amount}
 regola il volume a {amount}
-(alza|abbassa) il volume (a|al) {amount}
-(aumenta|riduci) il volume a {amount}

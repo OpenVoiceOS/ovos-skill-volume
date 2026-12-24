@@ -1,0 +1,140 @@
+"""The words of the sentence say whether a number is a target or a step.
+
+"Turn the volume up to 70" sets 70 and "turn the volume up 10" adds 10,
+whichever of the three volume intents the engine picks.
+"""
+from unittest.mock import MagicMock, Mock
+
+import pytest
+from ovos_bus_client.message import Message
+from ovos_utils.fakebus import FakeBus
+
+from ovos_skill_volume import VolumeSkill
+
+SET, UP, DOWN = "mycroft.volume.set", "mycroft.volume.increase", "mycroft.volume.decrease"
+HANDLERS = ("handle_change_volume_intent", "handle_increase_volume_intent",
+            "handle_less_volume_intent")
+SENTENCES = {
+    "ca-ES": [("apuja el volum al 70", SET, 70), ("abaixa el volum a 30", SET, 30),
+              ("apuja el volum fins al 70 per cent", SET, 70),
+              ("apuja el volum un 10 per cent", UP, 10), ("abaixa el volum un deu per cent", DOWN, 10),
+              ("posa el volum més o menys a 40", SET, 40)],
+    "da-DK": [("skru lydstyrken op til 70", SET, 70), ("skru lydstyrken ned til 30", SET, 30),
+              ("skru op på 40", SET, 40),
+              ("skru lydstyrken op med 10", UP, 10), ("skru lydstyrken ned med 10", DOWN, 10)],
+    "de-DE": [("erhöhe die Lautstärke auf 70", SET, 70), ("reduziere die Lautstärke auf 30", SET, 30),
+              ("dreh die Lautstärke auf 30 runter", SET, 30), ("dreh die Lautstärke runter auf 30", SET, 30),
+              ("erhöhe die Lautstärke um 10", UP, 10), ("dreh die Lautstärke um 10 runter", DOWN, 10),
+              ("mach 10 lauter", UP, 10)],
+    "en-US": [("turn the volume up to 70", SET, 70), ("turn the volume down to 30", SET, 30),
+              ("raise volume to 50", SET, 50), ("reduce volume to 20", SET, 20),
+              ("turn it up to forty", SET, 40), ("turn it up to a hundred", SET, 100),
+              ("turn it up to 11", SET, 11), ("turn the volume down to 0", SET, 0),
+              ("change the volume from 20 to 40", SET, 40), ("lower the volume from 40 to 20", SET, 20),
+              ("don't turn it up, set it to 20", SET, 20), ("i want to turn the volume up by 10", UP, 10),
+              ("don't turn it up, turn it down by 10", DOWN, 10),
+              ("set the volume to no more than 40", SET, 40), ("volume no higher than 40", SET, 40),
+              ("turn the volume up by 10", UP, 10), ("turn the volume down by 10", DOWN, 10),
+              ("turn the volume up 10", UP, 10), ("turn up the volume 10", UP, 10),
+              ("increase volume 20", UP, 20), ("turn the volume down 10", DOWN, 10),
+              ("make it 10 percent louder", UP, 10)],
+    "es-CO": [("sube el volumen al 70", SET, 70), ("bájale el volumen a 30", SET, 30),
+              ("baja el volumen hasta 30", SET, 30), ("pon el volumen más o menos al 40", SET, 40),
+              ("súbele al volumen un 10 por ciento", UP, 10),
+              ("sube el volumen un diez por ciento", UP, 10)],
+    "es-ES": [("sube el volumen al 70", SET, 70), ("baja el volumen al 30", SET, 30),
+              ("sube el volumen hasta el 70", SET, 70),
+              ("sube el volumen un 10 por ciento", UP, 10),
+              ("sube el volumen un diez por ciento", UP, 10),
+              ("baja el volumen un diez por ciento", DOWN, 10)],
+    "fr-FR": [("monte le volume à 70", SET, 70), ("baisse le volume à 30", SET, 30),
+              ("monte le volume jusqu'à soixante-dix pour cent", SET, 70),
+              ("mets le volume plus ou moins à 40", SET, 40),
+              ("monte le volume de 10", UP, 10), ("baisse le volume de 10", DOWN, 10)],
+    "gl-ES": [("sobe o volume ao 70", SET, 70), ("baixa o volume ata 30", SET, 30),
+              ("sobe o volume un 10 por cento", UP, 10), ("baixa o volume un dez por cento", DOWN, 10)],
+    "it-IT": [("alza il volume al 70", SET, 70), ("abbassa il volume a 30", SET, 30),
+              ("alza il volume all'80 per cento", SET, 80), ("alza il volume fino a 70", SET, 70),
+              ("alza il volume di 10", UP, 10), ("abbassa il volume di 10", DOWN, 10)],
+    "nb-NO": [("skru volumet opp til 70", SET, 70), ("skru volumet ned til 30", SET, 30),
+              ("skru volumet opp med 10", UP, 10), ("skru volumet ned med 10", DOWN, 10)],
+    "nl-NL": [("verhoog het volume naar 70", SET, 70), ("verlaag het volume tot 30", SET, 30),
+              ("draai het geluid omlaag naar 30", SET, 30), ("zet het volume hoger op 40", SET, 40),
+              ("verhoog het volume met 10", UP, 10), ("verlaag het volume met 10", DOWN, 10)],
+    "pl-PL": [("zwiększ głośność do 70", SET, 70), ("zmniejsz głośność do 30", SET, 30),
+              ("zwiększ głośność do siedemdziesięciu procent", SET, 70),
+              ("zwiększ głośność o 10", UP, 10), ("zmniejsz głośność o 10", DOWN, 10)],
+    "pt-BR": [("aumenta o volume para 70", SET, 70), ("abaixa o volume até 30", SET, 30),
+              ("coloca o volume mais ou menos em 40", None, 40),
+              ("aumenta o volume em 10", UP, 10), ("abaixa o volume em 10", DOWN, 10)],
+    "pt-PT": [("sobe o volume para 70", SET, 70), ("baixa o volume para os 30 por cento", SET, 30),
+              ("sobe o volume até aos 70", SET, 70), ("mete o volume no 40", SET, 40),
+              ("alterar o volume no 40", SET, 40), ("sobe o volume a setenta por cento", SET, 70),
+              ("sobe o volume em 10", UP, 10), ("baixa o volume 10 por cento", DOWN, 10)],
+    "ru-RU": [("увеличь громкость до 70", SET, 70), ("уменьши громкость до 30", SET, 30),
+              ("увеличь громкость до семидесяти", SET, 70),
+              ("увеличь громкость на 10", UP, 10), ("уменьши громкость на 10", DOWN, 10)],
+    "sv-SE": [("höj volymen till 70", SET, 70), ("minska volymen till 30", SET, 30),
+              ("sänk volymen med 10", DOWN, 10), ("höj volymen med 10", UP, 10)],
+}
+# the sentence names no direction, so the intent decides
+BY_INTENT = dict(zip(HANDLERS, (SET, UP, DOWN)))
+
+
+@pytest.fixture(scope="module")
+def skill():
+    skill = VolumeSkill()
+    skill._startup(FakeBus(), "ovos-skill-volume.openvoiceos")
+    skill._query_volume = Mock(return_value=50)
+    skill.speak_dialog = MagicMock()
+    skill.get_response = MagicMock(return_value=None)
+    yield skill
+    skill.default_shutdown()
+
+
+def _changes(skill, handler, utterance, lang):
+    """The volume messages of one run of the handler: (type, percent)."""
+    sent = []
+    skill.bus.emit = lambda message: sent.append((message.msg_type, message.data.get("percent")))
+    getattr(skill, handler)(Message("volume.intent", {"utterance": utterance}, {"lang": lang}))
+    return [change for change in sent if change[0] in (SET, UP, DOWN)]
+
+
+@pytest.mark.parametrize("handler", HANDLERS)
+@pytest.mark.parametrize("lang, utterance, change, number", [
+    (lang, *row) for lang, rows in SENTENCES.items() for row in rows])
+def test_the_words_decide_and_not_the_intent(skill, handler, lang, utterance, change, number):
+    assert _changes(skill, handler, utterance, lang) == [
+        (change or BY_INTENT[handler], number / 100)]
+
+
+@pytest.mark.parametrize("lang, utterance, number", [
+    ("en-US", "volume 40", 40),
+    # these locales have no target words
+    ("eu-ES", "igo bolumena 40ra", 40),
+    ("fa-IR", "صدا 40 درصد", 40),
+    ("kab", "ali taɣect ɣer 40", 40),
+    ("oc-FR", "aumenta lo volum a 40", 40),
+])
+@pytest.mark.parametrize("handler", HANDLERS)
+def test_a_sentence_without_such_a_word_follows_its_intent(skill, handler, lang, utterance, number):
+    assert _changes(skill, handler, utterance, lang) == [(BY_INTENT[handler], number / 100)]
+
+
+@pytest.mark.parametrize("handler, change", [
+    ("handle_change_volume_intent", []),
+    ("handle_increase_volume_intent", [(UP, 0.1)]),
+    ("handle_less_volume_intent", [(DOWN, 0.1)]),
+])
+@pytest.mark.parametrize("utterance", ["turn it up", "turn it down", "change the volume"])
+def test_without_a_number_the_intent_decides(skill, handler, change, utterance):
+    assert _changes(skill, handler, utterance, "en-US") == change
+
+
+def test_a_target_at_full_volume_lowers_it(skill):
+    skill._query_volume.return_value = 100
+    try:
+        assert _changes(skill, "handle_increase_volume_intent",
+                        "turn the volume up to 70", "en-US") == [(SET, 0.7)]
+    finally:
+        skill._query_volume.return_value = 50

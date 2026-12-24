@@ -6,6 +6,6 @@ volum {amount}
 kan du sette volumet til {amount}
 jeg vil ha volumet på {amount}
 juster volumet til {amount}
+skru volumet opp til {amount}
 skru ned til {amount}
 skru lyden ned til {amount}
-skru volumet (opp|ned) til {amount}

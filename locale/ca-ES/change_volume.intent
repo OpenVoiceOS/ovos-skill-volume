@@ -5,4 +5,4 @@ ajusta el volum a {amount}
 volum {amount}
 pots posar el volum a {amount}
 vull el volum a {amount}
-(apuja|abaixa) el volum (a|al) {amount}
+apuja el volum a {amount}

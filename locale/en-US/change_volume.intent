@@ -6,6 +6,3 @@ put [the] volume at {amount}
 adjust [the] volume to {amount}
 can you (change|set) [the] volume to {amount}
 i want [the] volume at {amount}
-turn the volume (up|down) to {amount}
-turn (up|down) the volume to {amount}
-(raise|increase|lower|reduce) the volume to {amount}

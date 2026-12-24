@@ -6,4 +6,3 @@ volumen {amount}
 puedes poner el volumen a {amount}
 quiero el volumen a {amount}
 sube el volumen a {amount}
-(sube|baja) el volumen al {amount}

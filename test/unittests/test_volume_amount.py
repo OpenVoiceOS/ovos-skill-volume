@@ -4,27 +4,28 @@ from unittest.mock import Mock
 import pytest
 from ovos_bus_client.message import Message
 from ovos_skill_volume import VolumeSkill
+from ovos_utils.fakebus import FakeBus
 
 
-class VolumeHarness(VolumeSkill):
-    def __init__(self, lang):
-        self._harness_lang = lang
-        self._bus = Mock()
-        self.speak_dialog = Mock()
-        self.get_response = Mock(side_effect=AssertionError("number already supplied"))
-        self._query_volume = Mock(return_value=50)
+@pytest.fixture(scope="module")
+def loaded():
+    skill = VolumeSkill()
+    skill._startup(FakeBus(), "ovos-skill-volume.openvoiceos")
+    return skill
 
-    @property
-    def lang(self):
-        return self._harness_lang
 
-    def __del__(self):
-        pass
+@pytest.fixture
+def skill(loaded):
+    loaded.bus.emit = Mock()
+    loaded.speak_dialog = Mock()
+    loaded.get_response = Mock(side_effect=AssertionError("number already supplied"))
+    loaded._query_volume = Mock(return_value=50)
+    return loaded
 
 
 def emitted(skill):
     return [(m.msg_type, m.data) for m in
-            (call.args[0] for call in skill._bus.emit.call_args_list)]
+            (call.args[0] for call in skill.bus.emit.call_args_list)]
 
 
 @pytest.mark.parametrize("lang, utterance, percent", [
@@ -38,9 +39,9 @@ def emitted(skill):
     ("it-IT", "metti il volume al venticinque per cento", 0.25),
     ("gl-ES", "pon o volume ao vinte e cinco por cento", 0.25),
 ])
-def test_change_volume_sets_the_spoken_amount(lang, utterance, percent):
-    skill = VolumeHarness(lang)
-    skill.handle_change_volume_intent(Message("change_volume.intent", {"utterance": utterance}))
+def test_change_volume_sets_the_spoken_amount(skill, lang, utterance, percent):
+    skill.handle_change_volume_intent(
+        Message("change_volume.intent", {"utterance": utterance}, {"lang": lang}))
     assert emitted(skill) == [("mycroft.volume.set", {"percent": percent})]
 
 
@@ -48,8 +49,8 @@ def test_change_volume_sets_the_spoken_amount(lang, utterance, percent):
     ("handle_increase_volume_intent", "mycroft.volume.increase", "sobe um pouco o volume"),
     ("handle_less_volume_intent", "mycroft.volume.decrease", "baixa um pouco o volume"),
 ])
-def test_an_article_is_no_amount(handler, msg_type, utterance):
+def test_an_article_is_no_amount(skill, handler, msg_type, utterance):
     # "um pouco" is "a little": no amount, so the step is the default 10
-    skill = VolumeHarness("pt-PT")
-    getattr(skill, handler)(Message("volume.intent", {"utterance": utterance}))
+    getattr(skill, handler)(
+        Message("volume.intent", {"utterance": utterance}, {"lang": "pt-PT"}))
     assert emitted(skill) == [(msg_type, {"percent": 0.1})]
