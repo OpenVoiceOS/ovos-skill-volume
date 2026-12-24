@@ -23,6 +23,11 @@ def _any_of(words: Iterable[str]) -> str:
     return "|".join(re.escape(word) for word in sorted(words, key=len, reverse=True))
 
 
+def _ends_with(text: str, words: list[str]) -> bool:
+    return bool(words) and bool(
+        re.search(rf"(?<!\w)(?:{_any_of(words)})\s*$", text, re.IGNORECASE))
+
+
 class VolumeSkill(OVOSSkill):
     @classproperty
     def runtime_requirements(self):
@@ -61,8 +66,8 @@ class VolumeSkill(OVOSSkill):
         A number after a target word ("to 40") is set. Another number follows
         the direction that the words name ("down 10"), else ``direction``, the
         one of the matched intent. A locale without ``to.voc`` always follows
-        the intent. The first number counts: in "cinquante pour cent" numtag
-        also reads "cent" as 100.
+        the intent, and so does a limit ("no higher than 40"). The first number
+        counts: in "cinquante pour cent" numtag also reads "cent" as 100.
         """
         amounts = self._amounts(utterance)
         if not amounts:
@@ -70,17 +75,19 @@ class VolumeSkill(OVOSSkill):
         target_words = self.voc_list("to")
         if not target_words:
             return _value(amounts[0]), direction
-        target = re.compile(rf"(?<!\w)(?:{_any_of(target_words)})\s*$", re.IGNORECASE)
         for amount in amounts:
-            if target.search(utterance[:amount.char_span[0]]):
+            if _ends_with(utterance[:amount.char_span[0]], target_words):
                 return _value(amount), 0
+        before_number = utterance[:amounts[0].char_span[0]]
+        if _ends_with(before_number, self.voc_list("than")):
+            return _value(amounts[0]), direction
 
         signs = {word: 1 for word in self.voc_list("louder")}
         signs.update({word: -1 for word in self.voc_list("quieter")})
         named = [(match.start(), signs[match[0].lower()]) for match in
                  re.finditer(rf"(?<!\w)(?:{_any_of(signs)})(?!\w)", utterance, re.IGNORECASE)]
         # "don't turn it up, turn it down by 10": the last one before the number
-        before = [sign for start, sign in named if start < amounts[0].char_span[0]]
+        before = [sign for start, sign in named if start < len(before_number)]
         if before:
             direction = before[-1]
         elif named:
