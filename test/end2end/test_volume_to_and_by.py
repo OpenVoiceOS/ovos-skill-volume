@@ -72,10 +72,10 @@ def test_the_sentence_reaches_its_intent(booted, engine):
                        for sentence, intent in zip(SENTENCES[lang], INTENTS)]
 
 
-# wordings that no line holds word for word
+# wordings that the 2000 sentences of the m2v prototype leave no room to list in full
 REPHRASED = {
     "pt-PT": ("altera o volume em 40", "altera o volume no 40", "podes alterar o volume em 40",
-              "alterar o volume no 40"),
+              "alterar o volume no 40", "mete o volume no 40", "volume nos 40 por cento"),
     "sv-SE": ("ändra ljudet på volymen till 50", "ställ in ljudet på volymen till 50",
               "gör ljudet på volymen till 50", "ändra ljudet på volymen 50"),
 }
