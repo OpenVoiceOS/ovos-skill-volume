@@ -18,6 +18,6 @@ def test_french_example_sets_fifty_percent_without_an_entity():
     assert utterance in locale.read_text().splitlines()
     skill.handle_change_volume_intent(Message("change_volume.intent", {"utterance": utterance},
                                               {"lang": "fr-FR"}))
-    sent = skill.bus.emit.call_args.args[0]
-    assert sent.msg_type == "mycroft.volume.set"
-    assert sent.data == {"percent": 0.5}
+    sent = [call.args[0] for call in skill.bus.emit.call_args_list
+            if call.args[0].msg_type.startswith("mycroft.volume.")]
+    assert [(m.msg_type, m.data) for m in sent] == [("mycroft.volume.set", {"percent": 0.5})]

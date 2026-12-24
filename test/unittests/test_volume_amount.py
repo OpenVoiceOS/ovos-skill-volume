@@ -24,8 +24,10 @@ def skill(loaded):
 
 
 def emitted(skill):
+    """The volume messages. A skill that has just loaded also registers entities."""
     return [(m.msg_type, m.data) for m in
-            (call.args[0] for call in skill.bus.emit.call_args_list)]
+            (call.args[0] for call in skill.bus.emit.call_args_list)
+            if m.msg_type.startswith("mycroft.volume.")]
 
 
 @pytest.mark.parametrize("lang, utterance, percent", [
