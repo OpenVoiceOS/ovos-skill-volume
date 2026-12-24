@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.13.3a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.3a1) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.2a1...0.13.3a1)
+
+**Merged pull requests:**
+
+- fix\(it\): "alza il volume" raises the volume by a step [\#226](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/226) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.13.2a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.2a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.1a1...0.13.2a1)
+
 ## [0.13.1a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.1a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.0a3...0.13.1a1)
@@ -378,10 +390,6 @@
 ## [0.1.21a2](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.21a2) (2026-04-09)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.21a1...0.1.21a2)
-
-**Merged pull requests:**
-
-- chore\(ovos-skill-volume\): allow ovos-workshop\<9.0.0 [\#115](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/115) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.21a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.21a1) (2026-04-04)
 
