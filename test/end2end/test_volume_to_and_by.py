@@ -70,3 +70,25 @@ def test_the_sentence_reaches_its_intent(booted, engine):
         reached.append((sentence, match.match_type if match else None))
     assert reached == [(sentence, f"{SKILL_ID}:{intent}")
                        for sentence, intent in zip(SENTENCES[lang], INTENTS)]
+
+
+# wordings that no line holds word for word
+REPHRASED = {
+    "pt-PT": ("altera o volume em 40", "altera o volume no 40", "podes alterar o volume em 40",
+              "alterar o volume no 40"),
+    "sv-SE": ("ändra ljudet på volymen till 50", "ställ in ljudet på volymen till 50",
+              "gör ljudet på volymen till 50", "ändra ljudet på volymen 50"),
+}
+
+
+@pytest.mark.parametrize("engine", ENGINES)
+def test_a_rephrased_target_sets_the_volume(booted, engine):
+    lang, plugins = booted
+    reached = []
+    for sentence in REPHRASED.get(lang, ()):
+        message = Message("recognizer_loop:utterance",
+                          {"utterances": [sentence], "lang": lang}, {"lang": lang})
+        match = plugins[engine].match_low([sentence], lang, message)
+        reached.append((sentence, match.match_type if match else None))
+    assert reached == [(sentence, f"{SKILL_ID}:change_volume")
+                       for sentence in REPHRASED.get(lang, ())]
