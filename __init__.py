@@ -18,14 +18,10 @@ def _value(mention: NumberMention) -> float:
     return float(Fraction(mention.value))
 
 
-def _any_of(words: Iterable[str]) -> str:
-    """A regular expression for one of the words, the longest first."""
-    return "|".join(re.escape(word) for word in sorted(words, key=len, reverse=True))
-
-
-def _ends_with(text: str, words: list[str]) -> bool:
-    return bool(words) and bool(
-        re.search(rf"(?<!\w)(?:{_any_of(words)})\s*$", text, re.IGNORECASE))
+def _find(words: Iterable[str], text: str) -> list[re.Match]:
+    """Each place in the text that has one of the words, the longest word first."""
+    any_of = "|".join(re.escape(word) for word in sorted(words, key=len, reverse=True))
+    return list(re.finditer(rf"(?<!\w)(?:{any_of})(?!\w)", text, re.IGNORECASE)) if any_of else []
 
 
 class VolumeSkill(OVOSSkill):
@@ -64,35 +60,38 @@ class VolumeSkill(OVOSSkill):
         (1), subtract it (-1) or set it (0).
 
         A number after a target word ("to 40") is set. Another number follows
-        the direction that the words name ("down 10"), else ``direction``, the
-        one of the matched intent. A locale without ``to.voc`` always follows
-        the intent, and so does a limit ("no higher than 40"). The first number
-        counts: in "cinquante pour cent" numtag also reads "cent" as 100.
+        the last direction word before it ("down 10"), else the first one after
+        it ("10 louder"). ``direction`` is the one of the matched intent. It
+        counts when no word names a direction, in a locale without ``to.voc``,
+        and when a target word or a limit stands after the direction word but
+        not next to the number ("up to level 40", "no higher than 40"). The
+        first number counts: in "cinquante pour cent" numtag also reads "cent"
+        as 100.
         """
         amounts = self._amounts(utterance)
         if not amounts:
             return None, direction
+        amount = _value(amounts[0])
         target_words = self.voc_list("to")
         if not target_words:
-            return _value(amounts[0]), direction
-        for amount in amounts:
-            if _ends_with(utterance[:amount.char_span[0]], target_words):
-                return _value(amount), 0
-        before_number = utterance[:amounts[0].char_span[0]]
-        if _ends_with(before_number, self.voc_list("than")):
-            return _value(amounts[0]), direction
+            return amount, direction
+        for mention in amounts:
+            before = utterance[:mention.char_span[0]].rstrip()
+            if any(word.end() == len(before) for word in _find(target_words, before)):
+                return _value(mention), 0
 
+        before = utterance[:amounts[0].char_span[0]]
         signs = {word: 1 for word in self.voc_list("louder")}
         signs.update({word: -1 for word in self.voc_list("quieter")})
-        named = [(match.start(), signs[match[0].lower()]) for match in
-                 re.finditer(rf"(?<!\w)(?:{_any_of(signs)})(?!\w)", utterance, re.IGNORECASE)]
-        # "don't turn it up, turn it down by 10": the last one before the number
-        before = [sign for start, sign in named if start < len(before_number)]
-        if before:
-            direction = before[-1]
-        elif named:
-            direction = named[0][1]
-        return _value(amounts[0]), direction
+        named = _find(signs, before)
+        direction_end = named[-1].end() if named else 0
+        if any(word.end() >= direction_end
+               for word in _find([*target_words, *self.voc_list("than")], before)):
+            return amount, direction
+        named = named[-1:] or _find(signs, utterance)[:1]
+        if named:
+            direction = signs[named[0][0].lower()]
+        return amount, direction
 
     def _change_volume(self, message, amount: float, direction: int):
         """Set the volume to the amount (0), or add (1) or subtract (-1) it."""

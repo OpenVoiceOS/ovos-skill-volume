@@ -26,7 +26,8 @@ SENTENCES = {
               ("skru lydstyrken op med 10", UP, 10), ("skru lydstyrken ned med 10", DOWN, 10)],
     "de-DE": [("dreh die Lautstärke auf etwa 70 hoch", SET, 70), ("Lautstärke nicht lauter als 40", None, 40),
               ("erhöhe die Lautstärke auf 70", SET, 70), ("reduziere die Lautstärke auf 30", SET, 30),
-              ("dreh die Lautstärke auf 30 runter", SET, 30), ("dreh die Lautstärke runter auf 30", SET, 30),
+              ("dreh die Lautstärke auf 30 runter", SET, 30), ("erhöhe die Lautstärke bis zu 50", SET, 50),
+              ("dreh die Lautstärke runter auf 30", SET, 30),
               ("erhöhe die Lautstärke um 10", UP, 10), ("dreh die Lautstärke um 10 runter", DOWN, 10),
               ("mach 10 lauter", UP, 10)],
     "en-US": [("turn the volume up to 70", SET, 70), ("turn the volume down to 30", SET, 30),
@@ -46,9 +47,11 @@ SENTENCES = {
     "es-CO": [("sube el volumen a unos 70", SET, 70), ("volumen no más alto que 40", None, 40),
               ("sube el volumen al 70", SET, 70), ("bájale el volumen a 30", SET, 30),
               ("baja el volumen hasta 30", SET, 30), ("pon el volumen más o menos al 40", SET, 40),
-              ("súbele al volumen un 10 por ciento", UP, 10),
+              ("súbele al volumen un 10 por ciento", None, 10),
               ("sube el volumen un diez por ciento", UP, 10)],
-    "es-ES": [("sube el volumen a cerca de 70", SET, 70), ("volumen no más alto que 40", None, 40),
+    "es-ES": [("sube el volumen a un 70 por ciento", SET, 70),
+              ("sube el volumen hasta un 70 por ciento", SET, 70),
+              ("sube el volumen a cerca de 70", SET, 70), ("volumen no más alto que 40", None, 40),
               ("sube el volumen al 70", SET, 70), ("baja el volumen al 30", SET, 30),
               ("sube el volumen hasta el 70", SET, 70),
               ("sube el volumen un 10 por ciento", UP, 10),
@@ -94,8 +97,30 @@ SENTENCES = {
               ("höj volymen till 70", SET, 70), ("minska volymen till 30", SET, 30),
               ("sänk volymen med 10", DOWN, 10), ("höj volymen med 10", UP, 10)],
 }
-# the sentence names no direction, so the intent decides
+# None: the intent decides, because no word names a direction, or because a
+# target word stands near the number but not next to it
 BY_INTENT = dict(zip(HANDLERS, (SET, UP, DOWN)))
+A_WORD_BEFORE_THE_NUMBER = {
+    "ca-ES": ["apuja el volum al nivell 5", "baixa el volum al nivell 3"],
+    "da-DK": ["skru lydstyrken op til niveau 5", "skru lydstyrken ned til niveau 3"],
+    "de-DE": ["dreh die Lautstärke hoch auf Stufe 5", "reduziere die Lautstärke auf genau 30",
+              "dreh die Lautstärke auf Stufe 3 runter"],
+    "en-US": ["set the volume up to level 40", "turn the volume up to exactly 50",
+              "lower the volume to only 20", "reduce the volume to just 20",
+              "volume no higher than level 40"],
+    "es-CO": ["sube el volumen al nivel 5", "bájale el volumen al nivel 3"],
+    "es-ES": ["sube el volumen al nivel 5", "baja el volumen a nivel 3"],
+    "fr-FR": ["monte le volume au niveau 5", "baisse le volume au niveau 3"],
+    "gl-ES": ["sobe o volume ao nivel 5", "baixa o volume ao nivel 3"],
+    "it-IT": ["alza il volume al livello 5", "abbassa il volume al livello 3"],
+    "nb-NO": ["skru volumet opp til nivå 5", "skru volumet ned til nivå 3"],
+    "nl-NL": ["verhoog het volume naar niveau 5", "zet het volume lager op stand 3"],
+    "pl-PL": ["zwiększ głośność do poziomu 5", "zmniejsz głośność do poziomu 3"],
+    "pt-BR": ["aumenta o volume para o nível 5", "abaixa o volume para o nível 3"],
+    "pt-PT": ["sobe o volume para o nível 5", "sobe o volume até ao nível 5"],
+    "ru-RU": ["увеличь громкость до уровня 5", "уменьши громкость до уровня 3"],
+    "sv-SE": ["höj volymen till nivå 5", "sänk volymen till nivå 3"],
+}
 
 
 @pytest.fixture(scope="module")
@@ -123,6 +148,14 @@ def _changes(skill, handler, utterance, lang):
 def test_the_words_decide_and_not_the_intent(skill, handler, lang, utterance, change, number):
     assert _changes(skill, handler, utterance, lang) == [
         (change or BY_INTENT[handler], number / 100)]
+
+
+@pytest.mark.parametrize("handler", HANDLERS)
+@pytest.mark.parametrize("lang, utterance", [
+    (lang, utterance) for lang, rows in A_WORD_BEFORE_THE_NUMBER.items() for utterance in rows])
+def test_a_word_between_target_and_number_leaves_it_to_the_intent(skill, handler, lang, utterance):
+    number = int("".join(char for char in utterance if char.isdigit()))
+    assert _changes(skill, handler, utterance, lang) == [(BY_INTENT[handler], number / 100)]
 
 
 @pytest.mark.parametrize("lang, utterance, number", [
