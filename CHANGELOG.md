@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.4a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.4a1) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.3a2...0.13.4a1)
+
+**Merged pull requests:**
+
+- fix: read no amount in a language that numtag does not read [\#231](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/231) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.13.3a2](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.13.3a2) (2026-12-25)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.13.3a1...0.13.3a2)
@@ -374,10 +382,6 @@
 ## [0.1.22a2](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.22a2) (2026-07-04)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-volume/compare/0.1.22a1...0.1.22a2)
-
-**Merged pull requests:**
-
-- chore: add ovoscope end2end intent-routing tests [\#119](https://github.com/OpenVoiceOS/ovos-skill-volume/pull/119) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.22a1](https://github.com/OpenVoiceOS/ovos-skill-volume/tree/0.1.22a1) (2026-07-03)
 
