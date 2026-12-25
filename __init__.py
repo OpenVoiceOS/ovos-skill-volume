@@ -1,6 +1,6 @@
 from fractions import Fraction
 
-from numtag import Reason, tag_numbers
+from numtag import Reason, UnsupportedLanguageError, tag_numbers
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import intent_handler
@@ -35,8 +35,13 @@ class VolumeSkill(OVOSSkill):
         """The first number of the utterance. The number that names the
         amount comes before the percent word, and in "cinquante pour cent"
         numtag also reads "cent" as 100. A lone article ("um pouco") is no
-        amount."""
-        for mention in tag_numbers(utterance, self.lang):
+        amount. A Luxembourgish utterance matches the German intents, and
+        numtag reads no Luxembourgish: it has no amount."""
+        try:
+            mentions = tag_numbers(utterance, self.lang)
+        except UnsupportedLanguageError:
+            return None
+        for mention in mentions:
             if Reason.ARTICLE not in mention.reasons:
                 return float(Fraction(mention.value))
         return None
