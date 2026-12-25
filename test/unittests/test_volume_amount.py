@@ -66,10 +66,10 @@ def test_a_language_that_numtag_does_not_read_takes_the_default_step(handler, ms
     assert emitted(skill) == [(msg_type, {"percent": 0.1})]
 
 
-def test_a_language_that_numtag_does_not_read_asks_for_the_amount():
+def test_a_language_that_numtag_does_not_read_does_not_ask_for_the_amount():
+    # the validator of the question reads no amount in any reply
     skill = VolumeHarness("tlh")
-    skill.get_response = Mock(return_value=None)
     skill.handle_change_volume_intent(Message("change_volume.intent", {"utterance": "volume 20"}))
-    skill.get_response.assert_called_once()
+    skill.get_response.assert_not_called()
     skill.speak_dialog.assert_called_once_with("error_get_volume")
     assert emitted(skill) == []

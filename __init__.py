@@ -35,21 +35,29 @@ class VolumeSkill(OVOSSkill):
         """The first number of the utterance. The number that names the
         amount comes before the percent word, and in "cinquante pour cent"
         numtag also reads "cent" as 100. A lone article ("um pouco") is no
-        amount. A Luxembourgish utterance matches the German intents, and
-        numtag reads no Luxembourgish: it has no amount."""
-        try:
-            mentions = tag_numbers(utterance, self.lang)
-        except UnsupportedLanguageError:
-            return None
-        for mention in mentions:
+        amount. Raises UnsupportedLanguageError when numtag does not read the
+        language: a Luxembourgish utterance matches the German intents."""
+        for mention in tag_numbers(utterance, self.lang):
             if Reason.ARTICLE not in mention.reasons:
                 return float(Fraction(mention.value))
         return None
 
+    def _extract_step(self, utterance: str) -> float:
+        """The amount of a relative change, 10 when the user names none."""
+        try:
+            return self._extract_amount(utterance) or 10
+        except UnsupportedLanguageError:
+            return 10
+
     # intents
     @intent_handler("change_volume.intent")
     def handle_change_volume_intent(self, message):
-        volume_change = self._extract_amount(message.data["utterance"])
+        try:
+            volume_change = self._extract_amount(message.data["utterance"])
+        except UnsupportedLanguageError:
+            # no reply has an amount either, so do not ask
+            self.speak_dialog("error_get_volume")
+            return
         if volume_change is None:
 
             def amount_validator(response):
@@ -77,7 +85,7 @@ class VolumeSkill(OVOSSkill):
     @intent_handler("less_volume.intent")
     def handle_less_volume_intent(self, message):
         volume = self._query_volume(message)
-        volume_change = self._extract_amount(message.data["utterance"]) or 10
+        volume_change = self._extract_step(message.data["utterance"])
         self.bus.emit(
             message.forward("mycroft.volume.decrease", {"percent": volume_change / 100})
         )
@@ -90,7 +98,7 @@ class VolumeSkill(OVOSSkill):
     def handle_increase_volume_intent(self, message):
         volume = self._query_volume(message)
         if not (volume == MAX_VOLUME):
-            volume_change = self._extract_amount(message.data["utterance"]) or 10
+            volume_change = self._extract_step(message.data["utterance"])
             self.bus.emit(
                 message.forward(
                     "mycroft.volume.increase", {"percent": volume_change / 100}
